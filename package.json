@@ -1,0 +1,49 @@
+{
+  "name": "@stuk/ui",
+  "version": "0.1.0",
+  "description": "StuK UI – die gemeinsame, framework-unabhängige Design-Sprache aller StuK-Projekte. Reines CSS + Design-Tokens, nutzbar in Nuxt/Vue, Blazor/.NET, WordPress oder plain HTML.",
+  "license": "MIT",
+  "author": "StuK Leipzig",
+  "type": "module",
+  "homepage": "https://github.com/stuk-leipzig/stuk-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stuk-leipzig/stuk-ui.git"
+  },
+  "keywords": [
+    "stuk",
+    "design-system",
+    "ui",
+    "css",
+    "design-tokens",
+    "framework-agnostic"
+  ],
+  "files": [
+    "src",
+    "dist"
+  ],
+  "style": "dist/stuk-ui.css",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": "./src/index.css",
+    "./index.css": "./src/index.css",
+    "./tokens.css": "./src/tokens.css",
+    "./base.css": "./src/base.css",
+    "./layout.css": "./src/layout.css",
+    "./components.css": "./src/components.css",
+    "./corporate.css": "./src/corporate.css",
+    "./dist/*": "./dist/*"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "docs:dev": "node scripts/sync-docs-assets.mjs && vitepress dev docs",
+    "docs:build": "npm run build && node scripts/sync-docs-assets.mjs && vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "vitepress": "^1.5.0"
+  }
+}

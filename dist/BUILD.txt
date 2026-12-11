@@ -1,0 +1,4 @@
+/*! StuK UI – Standalone Bundle. Generiert aus src/ – NICHT direkt editieren. */
+stuk-ui.css  <-  src/index.css
+stuk-ui-tokens.css  <-  src/tokens.css
+stuk-ui-corporate.css  <-  src/corporate.css

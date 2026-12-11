@@ -1,0 +1,7 @@
+# Einheitliche LF-Zeilenenden für Text/CSS – konsistent über alle
+# Plattformen und für die CDN-Auslieferung der Bundles.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.svg text eol=lf

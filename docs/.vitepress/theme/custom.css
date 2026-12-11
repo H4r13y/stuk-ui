@@ -1,0 +1,48 @@
+/* ============================================================
+   StuK-UI-Doku – Markenanpassung der VitePress-Oberfläche
+   ------------------------------------------------------------
+   Nur Chrome der Doku-Seite (Links, Akzente, Hero). Die Tokens
+   der Bibliothek selbst leben in src/tokens.css und werden hier
+   bewusst NICHT global gesetzt.
+   ============================================================ */
+
+:root {
+  --vp-c-brand-1: #e0574f;
+  --vp-c-brand-2: #bc2b25;
+  --vp-c-brand-3: #a02f2a;
+  --vp-c-brand-soft: rgba(188, 43, 37, 0.16);
+
+  /* Hero-Verlauf = Markenverlauf (rot -> blau) */
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #e0574f 20%, #4f78c0 80%);
+
+  --vp-home-hero-image-background-image: linear-gradient(135deg, #bc2b25 10%, #243a5c 90%);
+  --vp-home-hero-image-filter: blur(56px) opacity(0.5);
+}
+
+.dark {
+  --vp-c-brand-1: #ef6a62;
+  --vp-c-brand-2: #bc2b25;
+  --vp-c-brand-3: #d9534f;
+}
+
+/* Feature-Icons etwas markiger */
+.VPFeature .icon {
+  font-size: 22px;
+}
+
+/* Hinweis-Box: "funktioniert in jeder Sprache" o.ä. */
+.lang-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 4px;
+}
+.lang-pills span {
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}

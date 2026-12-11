@@ -1,0 +1,1240 @@
+/* StuK Leipzig Corporate Design Stylesheet */
+/* Based on https://stuk-leipzig.de */
+
+/* ============================================
+   Shared StuK Design System — canonical tokens
+   --------------------------------------------
+   The single source of truth for the brand palette, surfaces,
+   borders, radii, shadows and typography lives in the vendored
+   @stuk/ui package (its tokens.css). We import only
+   its tokens and build this Bootstrap-based theme on top — the
+   exact path the design system's README recommends for a repo
+   that keeps its own component layer.
+   ============================================ */
+@import url("./tokens.css");
+
+/* ============================================
+   CSS Variables — app aliases over the shared tokens
+   --------------------------------------------
+   The names below are this app's historical variable names,
+   re-pointed at the shared tokens so every existing (scoped)
+   stylesheet keeps working unchanged while the look now flows
+   from the shared design system. On a name collision the alias
+   defined here (loaded after the import) intentionally wins.
+   ============================================ */
+:root {
+    /* Brand — --brand-red, --brand-blue and --grad come straight
+       from the shared tokens (identical names and values). */
+
+    /* Backgrounds — mapped onto the shared surfaces */
+    --bg-primary: var(--bg);
+    --bg-secondary: var(--surface);
+    --bg-tertiary: #0e1014;
+    --bg-panel: rgba(255, 255, 255, 0.1);
+    --bg-panel-hover: rgba(255, 255, 255, 0.15);
+    
+    /* Text — mapped onto the shared text scale.
+       --text-muted keeps the app's slightly dimmer tuned tone. */
+    --text-primary: var(--text);
+    --text-secondary: var(--text-dim);
+    --text-muted: #9aa0a9;
+    --text-inverse: var(--text-strong);
+
+    /* Borders — mapped onto the shared border scale */
+    --border-primary: var(--border-strong);
+    --border-secondary: var(--border-soft);
+    --border-subtle: var(--border-hairline);
+    
+    /* Gradients */
+    --grad: linear-gradient(135deg, var(--brand-red), var(--brand-blue));
+    --panel-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.06));
+    --card-gradient-1: radial-gradient(300px 180px at 20% 12%, rgba(188, 43, 37, 0.26), transparent 40%), 
+                       radial-gradient(320px 180px at 100% 0, rgba(36, 58, 92, 0.26), transparent 50%), 
+                       #0f1114;
+    --card-gradient-2: radial-gradient(280px 160px at 80% 15%, rgba(188, 43, 37, 0.24), transparent 45%), 
+                       radial-gradient(300px 170px at 10% 10%, rgba(36, 58, 92, 0.22), transparent 48%), 
+                       #0f1114;
+    
+    /* Shadows — legacy --shadow is the brand button glow, which
+       the shared tokens expose under the name --shadow-btn. */
+    --shadow: var(--shadow-btn);
+    --shadow-subtle: 0 -4px 24px rgba(0, 0, 0, 0.25);
+    
+    /* Border Radius — mapped onto the shared radius scale.
+       --radius (16px) and --radius-xs (8px) have no renamed shared
+       equivalent, so they stay as explicit values. */
+    --radius: 16px;
+    --radius-sm: var(--radius-md);
+    --radius-xs: 8px;
+    --radius-full: var(--radius-pill);
+    
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    
+    /* Transitions */
+    --transition: all 0.2s ease;
+    --transition-slow: all 0.4s ease-out;
+    
+    /* Typography — the shared sans-serif stack */
+    --font-family: var(--font-sans);
+
+    /* Bootstrap theme bridge — Bootstrap components (.card, .card-header,
+       .list-group, .modal, …) hard-code `color: var(--bs-body-color)`, which
+       defaults to near-black and rendered dark-on-dark text inside our dark
+       cards (most visible on the "Neue Abstimmung" form, which is all cards).
+       Point Bootstrap's core theme variables at the dark palette so every
+       Bootstrap component inherits readable light text — no per-page patches. */
+    --bs-body-color: var(--text);
+    --bs-body-color-rgb: 234, 236, 238;
+    --bs-body-bg: var(--bg);
+    --bs-body-bg-rgb: 10, 11, 13;
+    --bs-emphasis-color: var(--text-strong);
+    --bs-emphasis-color-rgb: 255, 255, 255;
+    --bs-secondary-color: rgba(234, 236, 238, 0.75);
+    --bs-tertiary-color: rgba(234, 236, 238, 0.5);
+    --bs-border-color: var(--border-strong);
+    --bs-border-color-translucent: var(--border-strong);
+}
+
+/* ============================================
+   Base Reset & Typography
+   ============================================ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-family: var(--font-family);
+    font-size: 16px;
+    color-scheme: dark;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    /* Prevent iOS/Android auto-scaling of text on orientation change */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.5;
+    /* Guard against accidental horizontal scroll on small screens.
+       `clip` (not `hidden`) avoids turning <body> into a scroll container,
+       which would break position: sticky on the mobile header. */
+    overflow-x: clip;
+}
+
+/* Media never overflows its container on mobile */
+img, svg, video, canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Long words / emails break instead of forcing horizontal scroll */
+p, h1, h2, h3, h4, h5, h6, td, th, strong, small, span, label, a {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+a {
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--text-inverse);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 800;
+    color: var(--text-inverse);
+    margin-bottom: var(--spacing-sm);
+}
+
+h1 { font-size: clamp(2rem, 1.6rem + 2vw, 3.2rem); }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+
+p {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+/* ============================================
+   Layout Components
+   ============================================ */
+
+/* Main Layout Container */
+.page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Content Area */
+.content {
+    padding: var(--spacing-lg);
+    /* No fixed header in this layout, so no extra top offset is needed.
+       On small screens the safe-area inset keeps content clear of notches. */
+    padding-left: max(var(--spacing-lg), env(safe-area-inset-left));
+    padding-right: max(var(--spacing-lg), env(safe-area-inset-right));
+    /* Constrain + centre on wide laptop screens so pages that don't use a
+       Bootstrap .container don't stretch edge-to-edge with unreadable lines. */
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+}
+
+/* Tighten the generous vertical rhythm — the app wasted a lot of height on
+   section padding. Trim the .container.py-4 blocks and collapse the doubled
+   gap between two adjacent ones. (Bootstrap's .py-4 is !important, so match
+   it to win the cascade.) */
+.content .container.py-4 {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+}
+
+.content .container.py-4 + .container.py-4 {
+    padding-top: 0 !important;
+}
+
+.content > .container.py-4:first-child {
+    padding-top: 0.25rem !important;
+}
+
+/* Sticky action bar (Dafür / Dagegen / Rednerliste / Anwesend, or the live
+   vote): the quick-action container stays pinned so the primary controls are
+   always reachable while scrolling. The sticky travel range is its containing
+   block (.content, which spans the whole page), not the bar's own height — so
+   this must sit on the wrapping .container, not the inner card. */
+.content .container.sticky-bar {
+    position: sticky;
+    top: 10px;
+    z-index: 30;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+@media (max-width: 640.98px) {
+    .content .container.sticky-bar {
+        /* clear the sticky mobile top bar (~3.5rem tall) */
+        top: calc(3.5rem + 6px);
+    }
+}
+
+/* ============================================
+   Header & Navigation
+   ============================================ */
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(11, 12, 14, 0.85);
+    border-bottom: 1px solid var(--border-primary);
+    -webkit-backdrop-filter: blur(12px) saturate(1.1);
+    backdrop-filter: blur(12px) saturate(1.1);
+}
+
+.site-header .nav-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    height: 72px;
+    padding: 0 var(--spacing-lg);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 50px;
+    padding: 4px;
+}
+
+.logo img {
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+}
+
+.nav-primary {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.nav-primary a {
+    color: var(--text-secondary);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-xs);
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.nav-primary a:hover {
+    background: #16181f;
+    color: var(--text-inverse);
+}
+
+.nav-primary a[aria-current="page"],
+.nav-primary a.active {
+    background: #171a22;
+    color: var(--text-inverse);
+}
+
+.spacer {
+    flex: 1;
+}
+
+/* ============================================
+   Sidebar Navigation (for wider screens)
+   ============================================ */
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    background: linear-gradient(180deg, rgba(10, 11, 14, 0.95), rgba(10, 11, 14, 0.9));
+    border-right: 1px solid var(--border-primary);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    display: none;
+}
+
+.nav-scrollable {
+    height: calc(100vh - 3.5rem);
+    overflow-y: auto;
+    padding: var(--spacing-md);
+}
+
+.nav-item {
+    font-size: 0.9rem;
+    padding-bottom: 0.5rem;
+}
+
+.nav-item:first-of-type {
+    padding-top: 1rem;
+}
+
+.nav-item:last-of-type {
+    padding-bottom: 1rem;
+}
+
+.nav-item .nav-link {
+    color: var(--text-secondary);
+    background: none;
+    border: none;
+    border-radius: var(--radius-xs);
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    line-height: 3rem;
+    width: 100%;
+    padding: 0 var(--spacing-sm);
+    transition: var(--transition);
+}
+
+.nav-item .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-inverse);
+}
+
+.nav-item .nav-link.active {
+    /* Brand-tinted active state with a red accent bar — ties the navigation
+       to the brand and is far calmer than the old bright 37% white fill. */
+    background-color: rgba(188, 43, 37, 0.20);
+    color: var(--text-inverse);
+    box-shadow: inset 3px 0 0 var(--brand-red);
+}
+
+.nav-item .bi {
+    display: inline-block;
+    position: relative;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.75rem;
+    top: -1px;
+    background-size: cover;
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.65rem 1rem;
+    background: var(--grad);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: var(--radius-full);
+    color: var(--text-inverse);
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition);
+    /* Soft, neutral depth. The brand gradient button adds its own subtle
+       tinted shadow below — we deliberately avoid a loud red "glow" here so
+       buttons don't bleed colour onto their neighbours. */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* The brand gradient button (hero / primary action). Keeps a gentle,
+   brand-tinted shadow instead of the old heavy red glow. */
+.btn-primary {
+    background: var(--grad);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: var(--text-inverse);
+    box-shadow: 0 4px 14px rgba(188, 43, 37, 0.22);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--brand-red-strong), #1d2d4a);
+    box-shadow: 0 6px 20px rgba(188, 43, 37, 0.30);
+}
+
+/* Quiet secondary: a flat outline button, never a shadow/glow. */
+.btn-secondary {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.18);
+    color: var(--text-primary);
+    box-shadow: none;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: none;
+}
+
+/* Neutral filled button (Bootstrap's .btn-light / .btn-outline-light) — used
+   for low-emphasis row actions like "Details" / "Neu mit Vorlage". Without a
+   theme these fell through to the loud gradient .btn base. */
+.btn-light,
+.btn-outline-light {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border-primary);
+    color: var(--text-primary);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+.btn-light:hover,
+.btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--border-primary);
+    color: var(--text-inverse);
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+.btn-link:hover {
+    color: var(--text-inverse);
+    text-decoration: underline;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Semantic button variants — Bootstrap's defaults are built for light
+   themes and were being overridden by the gradient .btn base, making every
+   voting button look identical. These give clear, readable, on-theme colours. */
+.btn-success {
+    background: rgba(34, 197, 94, 0.18);
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    color: #4ade80;
+    box-shadow: none;
+}
+
+.btn-success:hover {
+    background: rgba(34, 197, 94, 0.30);
+    color: #86efac;
+}
+
+.btn-danger {
+    background: rgba(239, 68, 68, 0.18);
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    color: #f87171;
+    box-shadow: none;
+}
+
+.btn-danger:hover {
+    background: rgba(239, 68, 68, 0.30);
+    color: #fca5a5;
+}
+
+.btn-info {
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #38bdf8;
+    box-shadow: none;
+}
+
+.btn-info:hover {
+    background: rgba(56, 189, 248, 0.28);
+    color: #7dd3fc;
+}
+
+.btn-warning {
+    background: rgba(251, 191, 36, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    color: #fbbf24;
+    box-shadow: none;
+}
+
+.btn-warning:hover {
+    background: rgba(251, 191, 36, 0.28);
+    color: #fcd34d;
+}
+
+.btn-outline-primary {
+    background: transparent;
+    border: 1px solid var(--border-primary);
+    color: var(--text-primary);
+    box-shadow: none;
+}
+
+.btn-outline-primary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-inverse);
+}
+
+.btn-outline-success {
+    background: transparent;
+    border: 1px solid rgba(34, 197, 94, 0.45);
+    color: #4ade80;
+    box-shadow: none;
+}
+
+.btn-outline-success:hover {
+    background: rgba(34, 197, 94, 0.16);
+    color: #86efac;
+}
+
+.btn-outline-danger {
+    background: transparent;
+    border: 1px solid rgba(239, 68, 68, 0.45);
+    color: #f87171;
+    box-shadow: none;
+}
+
+.btn-outline-danger:hover {
+    background: rgba(239, 68, 68, 0.16);
+    color: #fca5a5;
+}
+
+.btn-outline-secondary {
+    background: transparent;
+    border: 1px solid var(--border-primary);
+    color: var(--text-secondary);
+    box-shadow: none;
+}
+
+.btn-outline-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-inverse);
+}
+
+/* Icon-only buttons (a lone glyph, e.g. the "+" / "✕" header actions): the
+   app-wide `.btn .bi { margin-right }` is meant for icon+label buttons and
+   pushed a solitary glyph off-centre. Zero it out so these read as crisp,
+   centred icon buttons. */
+.btn > .bi:only-child {
+    margin-right: 0;
+}
+
+/* A compact, square-ish icon button for card-header actions (+ / ✕ / …). */
+.card-header .btn.btn-sm {
+    min-height: 34px;
+    min-width: 34px;
+    padding: 0.3rem 0.55rem;
+}
+
+/* Disabled buttons should read as disabled, not broken */
+.btn:disabled,
+.btn[disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ============================================
+   Cards & Panels
+   ============================================ */
+
+.panel {
+    background: var(--panel-gradient);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-subtle);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+}
+
+.card {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius);
+    overflow: hidden;
+    padding: var(--spacing-md) var(--spacing-lg);
+    position: relative;
+    transition: var(--transition);
+    background: var(--card-gradient-1);
+}
+
+.card:nth-child(even) {
+    background: var(--card-gradient-2);
+}
+
+.card:hover {
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.card .body {
+    margin-top: var(--spacing-sm);
+    padding: 0;
+}
+
+/* Bootstrap's .border-primary is a hard blue (#0d6efd) that clashed with the
+   brand. Re-point it at a soft brand-red accent so highlighted wrapper cards
+   (e.g. the quick-action panel) read as part of the StuK palette. */
+.border-primary {
+    border-color: rgba(188, 43, 37, 0.40) !important;
+}
+
+/* ---- Card headers -------------------------------------------------------
+   Bootstrap's .bg-primary/.bg-secondary/.bg-warning utilities are solid, loud
+   colours set with !important. On card headers they rendered as hard blue /
+   yellow blocks (the "zu eckige blaue Balken"), and differed page to page.
+   Theme them once, here, as a quiet translucent brand band so every card
+   header looks the same across the app. !important is required to beat the
+   Bootstrap utility; the translucent gradient sits over the card's own dark
+   surface, so the underlying solid colour no longer bleeds through. */
+.card-header {
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+}
+
+.card-header.bg-primary,
+.card-header.bg-secondary,
+.card-header.bg-warning {
+    color: var(--text-inverse) !important;
+    border-bottom: 1px solid var(--border-primary);
+}
+
+.card-header.bg-primary h5,
+.card-header.bg-secondary h5,
+.card-header.bg-warning h5,
+.card-header.bg-primary strong,
+.card-header.bg-secondary strong {
+    color: var(--text-inverse);
+}
+
+.card-header.bg-primary {
+    background: linear-gradient(135deg, rgba(188, 43, 37, 0.22), rgba(36, 58, 92, 0.20)) !important;
+}
+
+.card-header.bg-secondary {
+    background: linear-gradient(135deg, rgba(36, 58, 92, 0.24), rgba(188, 43, 37, 0.12)) !important;
+}
+
+.card-header.bg-warning {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.20), rgba(188, 43, 37, 0.10)) !important;
+    border-bottom-color: rgba(251, 191, 36, 0.40);
+}
+
+/* ============================================
+   Forms
+   ============================================ */
+
+.form-control {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-secondary);
+    border-radius: var(--radius-xs);
+    color: var(--text-primary);
+    padding: 0.75rem 1rem;
+    transition: var(--transition);
+    width: 100%;
+}
+
+.form-control:focus {
+    border-color: rgba(188, 43, 37, 0.5);
+    box-shadow: 0 0 0 0.2rem rgba(188, 43, 37, 0.25);
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: #8a8a8a;
+    opacity: 1;
+}
+
+.form-select {
+    background-color: var(--bg-secondary);
+    /* Light chevron so the dropdown arrow is visible on the dark field */
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23b4b8c0' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    border: 1px solid var(--border-secondary);
+    border-radius: var(--radius-xs);
+    color: var(--text-primary);
+    padding: 0.75rem 2.25rem 0.75rem 1rem;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.form-select:focus {
+    border-color: rgba(188, 43, 37, 0.5);
+    box-shadow: 0 0 0 0.2rem rgba(188, 43, 37, 0.25);
+}
+
+/* Native dropdown lists render dark instead of default white */
+.form-select option,
+select option {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+/* Inline code (e.g. passcodes) */
+code {
+    color: #f0a5a0;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.1rem 0.4rem;
+    border-radius: var(--radius-xs);
+    font-size: 0.9em;
+}
+
+/* Dividers visible on dark */
+hr {
+    border: none;
+    border-top: 1px solid var(--border-primary);
+    opacity: 1;
+    margin: var(--spacing-lg) 0;
+}
+
+.form-check-input {
+    border-color: var(--border-primary);
+    background-color: transparent;
+}
+
+.form-check-input:checked {
+    background-color: var(--brand-red);
+    border-color: var(--brand-red);
+}
+
+.form-floating > .form-control,
+.form-floating > .form-control-plaintext {
+    padding: 1rem 1rem 1.25rem;
+}
+
+.form-floating > .form-control::placeholder,
+.form-floating > .form-control-plaintext::placeholder {
+    color: var(--text-secondary);
+    text-align: end;
+}
+
+.form-floating > .form-control:focus::placeholder,
+.form-floating > .form-control:focus ~ label {
+    text-align: start;
+    color: var(--text-primary);
+}
+
+/* ============================================
+   Badges & Labels
+   ============================================ */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #18202a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    padding: 0.4rem 0.7rem;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+}
+
+.badge .dot {
+    background: var(--brand-red);
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(188, 43, 37, 0.65);
+}
+
+/* ============================================
+   Validation States
+   ============================================ */
+
+.valid.modified:not([type=checkbox]) {
+    outline: 2px solid var(--brand-red);
+    border-color: var(--brand-red);
+}
+
+.invalid {
+    outline: 2px solid #e50000;
+    border-color: #e50000;
+}
+
+.validation-message {
+    color: #e50000;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+/* ============================================
+   Tables
+   ============================================ */
+
+.table {
+    color: var(--text-primary);
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table th {
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--border-primary);
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-align: left;
+    font-weight: 700;
+}
+
+.table td {
+    border-bottom: 1px solid var(--border-subtle);
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.table tr:hover td {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.table-striped tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* ============================================
+   Alerts & Notifications
+   ============================================ */
+
+.alert {
+    border-radius: var(--radius-xs);
+    padding: var(--spacing-sm) var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    border: 1px solid var(--border-primary);
+}
+
+.alert-primary {
+    background: rgba(188, 43, 37, 0.15);
+    border-color: rgba(188, 43, 37, 0.3);
+    color: var(--text-primary);
+}
+
+.alert-success {
+    background: rgba(34, 197, 94, 0.15);
+    border-color: rgba(34, 197, 94, 0.3);
+    color: var(--text-primary);
+}
+
+.alert-danger {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: var(--text-primary);
+}
+
+.alert-warning {
+    background: rgba(251, 191, 36, 0.15);
+    border-color: rgba(251, 191, 36, 0.3);
+    color: var(--text-primary);
+}
+
+.alert-info {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.3);
+    color: var(--text-primary);
+}
+
+.alert-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--border-primary);
+    color: var(--text-secondary);
+}
+
+/* Alert headings/links stay readable */
+.alert h3, .alert h4, .alert h5 {
+    color: var(--text-inverse);
+}
+
+.alert .btn {
+    margin-top: var(--spacing-sm);
+}
+
+/* ============================================
+   Blazor Error Boundary
+   ============================================ */
+
+.blazor-error-boundary {
+    background: linear-gradient(135deg, #b32121, #9b1d1d);
+    padding: 1rem 1rem 1rem 3.7rem;
+    color: white;
+    border-radius: var(--radius-xs);
+    margin: var(--spacing-md) 0;
+    font-weight: 600;
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+
+.footer {
+    background: linear-gradient(180deg, var(--bg-secondary), #090a0b);
+    border-top: 1px solid var(--border-primary);
+    padding: var(--spacing-lg) 0;
+    margin-top: auto;
+}
+
+.footer strong {
+    font-size: 0.85rem;
+    color: var(--text-inverse);
+}
+
+.footer-title {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+}
+
+.meta-grid {
+    display: grid;
+    gap: var(--spacing-md);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+.meta-grid .sub {
+    font-size: 0.8rem;
+    margin: 4px 0 0;
+    color: var(--text-secondary);
+}
+
+/* ============================================
+   Hero Section (if needed)
+   ============================================ */
+
+.hero {
+    padding: var(--spacing-xl) 0 var(--spacing-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-banner {
+    height: 55vh;
+    min-height: 300px;
+    margin-top: -72px;
+    overflow: hidden;
+    padding: 0;
+    position: relative;
+    width: 100%;
+    background: linear-gradient(180deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
+}
+
+.hero-content {
+    align-items: center;
+    display: flex;
+    gap: 60px;
+    left: 50%;
+    max-width: 1200px;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    z-index: 10;
+}
+
+.hero-logo-large {
+    height: 350px;
+    width: 350px;
+    transition: var(--transition-slow);
+}
+
+.hero-logo-large img {
+    filter: drop-shadow(0 8px 24px rgba(188, 43, 37, 0.4));
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+}
+
+.hero-text {
+    color: var(--text-inverse);
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.2;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.hero-text p {
+    font-size: 1.5rem;
+    font-weight: 1000;
+    margin: 16px 0 0;
+}
+
+/* ============================================
+   Responsive Design
+   ============================================ */
+
+@media (max-width: 1000px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .hero-content {
+        flex-direction: column;
+        gap: 30px;
+        padding: 20px;
+    }
+    
+    .hero-logo-large {
+        height: 200px;
+        width: 200px;
+    }
+    
+    .hero-text h1 {
+        font-size: 2.2rem;
+    }
+    
+    .hero-text p {
+        font-size: 0.9rem;
+    }
+    
+    .events {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .gallery {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .form {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .has-bottom-nav {
+        padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+        padding-top: 0;
+    }
+    
+    .has-bottom-nav .site-header {
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+        background: rgba(10, 11, 14, 0.95);
+        border-bottom: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        inset: auto 0 0;
+        position: fixed;
+        z-index: 2100;
+    }
+    
+    .has-bottom-nav .site-header .nav-container {
+        flex-wrap: nowrap;
+        gap: 4px;
+        height: auto;
+        justify-content: space-evenly;
+        max-width: 100%;
+        padding: 10px 6px !important;
+    }
+    
+    .has-bottom-nav .site-header .logo {
+        block-size: 32px;
+        inline-size: 32px;
+        order: 1;
+        padding: 0;
+    }
+    
+    .has-bottom-nav .site-header nav.primary {
+        display: flex;
+        flex: 0 0 auto;
+        gap: 4px;
+        order: 2;
+    }
+    
+    .has-bottom-nav .site-header nav.primary a {
+        font-size: 0.85rem;
+        padding: 10px;
+        white-space: nowrap;
+    }
+    
+    .has-bottom-nav .site-header .spacer {
+        display: none;
+    }
+    
+    .has-bottom-nav .site-header .btn {
+        flex: 0 0 auto;
+        font-size: 0.85rem;
+        min-height: auto;
+        min-width: auto;
+        padding: 10px 12px;
+    }
+    
+    .scroll-indicator {
+        display: none;
+    }
+    
+    .events {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+    
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .form {
+        grid-template-columns: 1fr;
+    }
+    
+    .content {
+        padding: var(--spacing-md);
+        padding-top: var(--spacing-md);
+        padding-bottom: max(var(--spacing-md), env(safe-area-inset-bottom));
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        display: block;
+    }
+
+    .page {
+        flex-direction: column;
+    }
+}
+
+@media (min-width: 641px) {
+    .page {
+        flex-direction: row;
+    }
+    
+    .sidebar {
+        width: 250px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        display: block;
+    }
+
+    .nav-scrollable {
+        display: block;
+        height: calc(100vh - 3.5rem);
+        overflow-y: auto;
+    }
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+.bg-dark {
+    background: var(--bg-primary);
+}
+
+.bg-darker {
+    background: var(--bg-secondary);
+}
+
+.mt-0 { margin-top: 0; }
+.mb-0 { margin-bottom: 0; }
+.pt-0 { padding-top: 0; }
+.pb-0 { padding-bottom: 0; }
+
+.d-flex { display: flex; }
+.gap-1 { gap: var(--spacing-xs); }
+.gap-2 { gap: var(--spacing-sm); }
+.gap-3 { gap: var(--spacing-md); }
+.gap-4 { gap: var(--spacing-lg); }
+
+/* ============================================
+   Animations
+   ============================================ */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+}
