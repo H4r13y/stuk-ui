@@ -56,6 +56,21 @@
   /* --- Motion (themenunabhängig) ---------------------------- */
   --transition: 0.2s ease;
 
+  /* --- Status (themenunabhängig, für Alerts/Hinweise) ------- */
+  --success: #3fb950;
+  --warning: #d6a019;
+  --info: #3b82f6;
+
+  /* --- Fokus-Ring (Tastaturbedienung) ----------------------- */
+  --ring: 0 0 0 3px color-mix(in srgb, var(--brand-red) 45%, transparent);
+
+  /* --- Tabellen-Flächen ------------------------------------- */
+  /* Leiten sich aus --text ab und passen sich so automatisch an
+     Hell/Dunkel an (helle Überlagerung auf Dunkel, dunkle auf Hell). */
+  --table-head-bg: color-mix(in srgb, var(--text) 6%, transparent);
+  --table-row-hover: color-mix(in srgb, var(--text) 7%, transparent);
+  --table-zebra: color-mix(in srgb, var(--text) 3.5%, transparent);
+
   /* Optionales Hintergrundbild – pro Repo überschreibbar.
      Setze --bg-image: none; wenn kein Bild gewünscht ist. */
   --bg-image: url('/background.png');

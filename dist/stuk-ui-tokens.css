@@ -33,6 +33,13 @@
   --z-sticky: 1200;
   --z-modal: 9999;
   --transition: 0.2s ease;
+  --success: #3fb950;
+  --warning: #d6a019;
+  --info: #3b82f6;
+  --ring: 0 0 0 3px color-mix(in srgb, var(--brand-red) 45%, transparent);
+  --table-head-bg: color-mix(in srgb, var(--text) 6%, transparent);
+  --table-row-hover: color-mix(in srgb, var(--text) 7%, transparent);
+  --table-zebra: color-mix(in srgb, var(--text) 3.5%, transparent);
   --bg-image: url(/background.png);
   --bg-blur: 4px;
   --bg: #0a0b0d;

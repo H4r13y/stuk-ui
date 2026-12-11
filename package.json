@@ -1,6 +1,6 @@
 {
   "name": "@stuk/ui",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "StuK UI – die gemeinsame, framework-unabhängige Design-Sprache aller StuK-Projekte. Reines CSS + Design-Tokens, nutzbar in Nuxt/Vue, Blazor/.NET, WordPress oder plain HTML.",
   "license": "MIT",
   "author": "StuK Leipzig",

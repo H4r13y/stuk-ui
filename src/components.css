@@ -22,6 +22,34 @@
   text-shadow: 0 1px 0 #000;
   box-shadow: var(--shadow-btn);
   cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition),
+              background var(--transition), filter var(--transition),
+              border-color var(--transition);
+}
+
+/* Zustände (für alle .btn-Varianten) */
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.07);
+}
+
+.btn:active {
+  transform: translateY(0);
+  filter: brightness(0.96);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ring), var(--shadow-btn);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.55;
+  filter: none;
+  transform: none;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 /* Transparente Variante (sekundär).
@@ -31,6 +59,11 @@
   background: transparent;
   color: var(--text);
   border-color: var(--border-strong);
+}
+
+.btn.ghost:hover {
+  background: var(--surface-3);
+  filter: none;
 }
 
 /* Solide Markenfarbe (z.B. bestätigende Aktion) */
@@ -64,6 +97,19 @@
   color: var(--text-dim);
   border-radius: var(--radius-pill);
   cursor: pointer;
+  transition: background var(--transition), color var(--transition),
+              border-color var(--transition);
+}
+
+.chip:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.chip:focus-visible {
+  outline: none;
+  color: var(--text);
+  box-shadow: var(--ring);
 }
 
 .chip[data-active="true"],
@@ -261,6 +307,26 @@ dialog.lightbox::backdrop {
   border: 1px solid var(--border-input);
   border-radius: var(--radius-md);
   padding: 12px 14px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.input input::placeholder,
+.input textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.input input:hover,
+.input textarea:hover,
+.input select:hover {
+  border-color: var(--border-strong);
+}
+
+.input input:focus,
+.input textarea:focus,
+.input select:focus {
+  outline: none;
+  border-color: var(--brand-red);
+  box-shadow: var(--ring);
 }
 
 textarea {
@@ -293,4 +359,129 @@ textarea {
   font-size: 0.8rem;
   color: var(--text-muted);
   font-weight: 500;
+}
+
+/* ===== Tabellen =========================================== */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.table th,
+.table td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.table thead th {
+  background: var(--table-head-bg);
+  color: var(--text-strong);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-strong);
+  white-space: nowrap;
+}
+
+.table tbody tr {
+  transition: background var(--transition);
+}
+
+.table tbody tr:hover {
+  background: var(--table-row-hover);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tfoot td {
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 0;
+  font-weight: 700;
+  color: var(--text-strong);
+}
+
+/* Zahlen rechtsbündig (Betr., Mengen) */
+.table .num,
+.table td.num,
+.table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Zebra-Streifen */
+.table.zebra tbody tr:nth-child(even) {
+  background: var(--table-zebra);
+}
+
+/* Kompakte Variante (datendichte Admin-Tabellen) */
+.table.sm th,
+.table.sm td {
+  padding: 0.4rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 0.6rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Gerahmter + auf Mobile seitlich scrollender Wrapper.
+   <div class="table-wrap"><table class="table"> … </table></div> */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.table-wrap .table {
+  margin: 0;
+}
+
+/* ===== Alerts / Hinweise ================================== */
+.alert {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.alert strong {
+  color: var(--text-strong);
+}
+
+.alert.info {
+  border-color: color-mix(in srgb, var(--info) 45%, var(--border));
+  background: color-mix(in srgb, var(--info) 12%, var(--surface));
+}
+
+.alert.success {
+  border-color: color-mix(in srgb, var(--success) 45%, var(--border));
+  background: color-mix(in srgb, var(--success) 12%, var(--surface));
+}
+
+.alert.warning {
+  border-color: color-mix(in srgb, var(--warning) 50%, var(--border));
+  background: color-mix(in srgb, var(--warning) 14%, var(--surface));
+}
+
+.alert.danger {
+  border-color: color-mix(in srgb, var(--error) 45%, var(--border));
+  background: color-mix(in srgb, var(--error) 12%, var(--surface));
 }

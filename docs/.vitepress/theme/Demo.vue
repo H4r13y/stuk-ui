@@ -1,6 +1,23 @@
 <template>
   <div class="demo">
-    <div class="demo-preview">
+    <div class="demo-bar">
+      <span class="demo-label">Vorschau</span>
+      <div class="demo-views" role="group" aria-label="Ansicht">
+        <button
+          type="button"
+          :class="{ on: view === 'desktop' }"
+          @click="view = 'desktop'"
+          title="Desktop-Ansicht"
+        >Desktop</button>
+        <button
+          type="button"
+          :class="{ on: view === 'mobile' }"
+          @click="view = 'mobile'"
+          title="Mobile-Ansicht (390px)"
+        >Mobile</button>
+      </div>
+    </div>
+    <div class="demo-preview" :class="{ mobile: view === 'mobile' }">
       <iframe
         ref="frame"
         :srcdoc="srcdoc"
@@ -37,6 +54,7 @@ const { isDark } = useData()
 const frame = ref(null)
 const height = ref(140)
 const copied = ref(false)
+const view = ref('desktop')
 
 const rootCss =
   props.layout === 'row'
@@ -90,9 +108,57 @@ async function copy() {
   overflow: hidden;
   background: var(--vp-c-bg-soft);
 }
+
+/* Toolbar */
+.demo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-alt);
+}
+.demo-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-3);
+}
+.demo-views {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background: var(--vp-c-bg);
+}
+.demo-views button {
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.demo-views button:hover {
+  color: var(--vp-c-text-1);
+}
+.demo-views button.on {
+  color: #fff;
+  background: #bc2b25;
+}
+
+/* Bühne */
 .demo-preview {
   background:
     repeating-conic-gradient(rgba(127, 127, 127, 0.07) 0% 25%, transparent 0% 50%) 50% / 22px 22px;
+}
+.demo-preview.mobile {
+  padding: 18px 0;
 }
 .demo-preview iframe {
   display: block;
@@ -100,6 +166,16 @@ async function copy() {
   border: 0;
   transition: height 0.15s ease;
 }
+.demo-preview.mobile iframe {
+  width: 390px;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 20px;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.22);
+}
+
+/* Code */
 .demo-code {
   position: relative;
   border-top: 1px solid var(--vp-c-divider);

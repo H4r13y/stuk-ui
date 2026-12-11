@@ -103,7 +103,12 @@ Zusätzlich themenabhängig: `--panel-bg`, `--badge-bg`, `--date-badge-bg`, `--b
 | `--radius-pill` | `999px` | | `--container-pad` | `24px` |
 | `--font-sans` | `system-ui, …` | | `--header-h` | `72px` |
 
-Weiter: Z-Index (`--z-header` 1000, `--z-sticky` 1200, `--z-modal` 9999), Motion (`--transition` `0.2s ease`), Status (`--error` `#e5484d`).
+Weiter (themenunabhängig):
+
+- **Status:** `--error` `#e5484d`, `--success` `#3fb950`, `--warning` `#d6a019`, `--info` `#3b82f6`
+- **Fokus-Ring:** `--ring` (Marken-Rot, für `:focus-visible`)
+- **Tabellen:** `--table-head-bg`, `--table-row-hover`, `--table-zebra` (leiten sich aus `--text` ab und passen sich automatisch an Hell/Dunkel an)
+- **Z-Index:** `--z-header` 1000, `--z-sticky` 1200, `--z-modal` 9999 · **Motion:** `--transition` `0.2s ease`
 
 ## Nur die Tokens nutzen
 

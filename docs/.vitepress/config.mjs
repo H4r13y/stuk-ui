@@ -9,17 +9,20 @@ export default defineConfig({
   cleanUrls: true,
 
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     ['meta', { name: 'color-scheme', content: 'dark light' }],
     ['meta', { name: 'theme-color', content: '#bc2b25' }]
   ],
 
   themeConfig: {
     siteTitle: 'StuK UI',
+    logo: '/favicon.svg',
 
     nav: [
       { text: 'Komponenten', link: '/components/buttons' },
+      { text: 'Richtlinien', link: '/guide/guidelines' },
       { text: 'Theming', link: '/guide/theming' },
-      { text: 'v0.1.0', link: '/' }
+      { text: 'v0.2.0', link: '/' }
     ],
 
     sidebar: [
@@ -32,13 +35,18 @@ export default defineConfig({
           { text: 'Cards', link: '/components/cards' },
           { text: 'Badges', link: '/components/badges' },
           { text: 'Formulare', link: '/components/forms' },
+          { text: 'Tabellen', link: '/components/tables' },
+          { text: 'Alerts', link: '/components/alerts' },
           { text: 'Galerie & Lightbox', link: '/components/gallery' },
           { text: 'Layout & Navigation', link: '/components/layout' }
         ]
       },
       {
         text: 'Grundlagen',
-        items: [{ text: 'Theming & Tokens', link: '/guide/theming' }]
+        items: [
+          { text: 'Design-Richtlinien', link: '/guide/guidelines' },
+          { text: 'Theming & Tokens', link: '/guide/theming' }
+        ]
       }
     ],
 

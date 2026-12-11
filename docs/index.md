@@ -17,14 +17,16 @@ hero:
 ## Komponenten
 
 <div class="comp-grid">
-  <a class="comp-card" href="/components/buttons"><span class="comp-emoji">🔘</span><strong>Buttons</strong><small>Verlauf · Ghost · Primary · klein</small></a>
-  <a class="comp-card" href="/components/chips"><span class="comp-emoji">🏷️</span><strong>Chips</strong><small>Filter & Tags, aktiver Zustand</small></a>
-  <a class="comp-card" href="/components/panel"><span class="comp-emoji">🪟</span><strong>Panel</strong><small>Glasfläche mit Blur</small></a>
-  <a class="comp-card" href="/components/cards"><span class="comp-emoji">🗂️</span><strong>Cards</strong><small>Karten mit Verlaufs-Varianten</small></a>
-  <a class="comp-card" href="/components/badges"><span class="comp-emoji">🔖</span><strong>Badges</strong><small>Status-Pille & Date-Badge</small></a>
-  <a class="comp-card" href="/components/forms"><span class="comp-emoji">📝</span><strong>Formulare</strong><small>Grid, Felder, Textarea</small></a>
-  <a class="comp-card" href="/components/gallery"><span class="comp-emoji">🖼️</span><strong>Galerie & Lightbox</strong><small>Bild-Grid + Dialog</small></a>
-  <a class="comp-card" href="/components/layout"><span class="comp-emoji">🧱</span><strong>Layout & Navigation</strong><small>Container, Header, Footer</small></a>
+  <a class="comp-card" href="/components/buttons"><span class="comp-ico">🔘</span><strong>Buttons</strong><small>Verlauf · Ghost · Primary · klein</small></a>
+  <a class="comp-card" href="/components/chips"><span class="comp-ico">🏷️</span><strong>Chips</strong><small>Filter & Tags, aktiver Zustand</small></a>
+  <a class="comp-card" href="/components/panel"><span class="comp-ico">🪟</span><strong>Panel</strong><small>Glasfläche mit Blur</small></a>
+  <a class="comp-card" href="/components/cards"><span class="comp-ico">🗂️</span><strong>Cards</strong><small>Karten mit Verlaufs-Varianten</small></a>
+  <a class="comp-card" href="/components/badges"><span class="comp-ico">🔖</span><strong>Badges</strong><small>Status-Pille & Date-Badge</small></a>
+  <a class="comp-card" href="/components/forms"><span class="comp-ico">📝</span><strong>Formulare</strong><small>Grid, Felder, Textarea</small></a>
+  <a class="comp-card" href="/components/tables"><span class="comp-ico">📊</span><strong>Tabellen</strong><small>Kopf, Zebra, kompakt, responsiv</small></a>
+  <a class="comp-card" href="/components/alerts"><span class="comp-ico">💬</span><strong>Alerts</strong><small>Info · Success · Warning · Danger</small></a>
+  <a class="comp-card" href="/components/gallery"><span class="comp-ico">🖼️</span><strong>Galerie & Lightbox</strong><small>Bild-Grid + Dialog</small></a>
+  <a class="comp-card" href="/components/layout"><span class="comp-ico">🧱</span><strong>Layout & Navigation</strong><small>Container, Header, Footer</small></a>
 </div>
 
 ## In 30 Sekunden
