@@ -77,6 +77,10 @@ const srcdoc = computed(() => {
 </style></head>
 <body><div class="demo-root">${props.code}</div>
 <script>
+  // In der Vorschau sollen Links/Formulare nicht wegnavigieren
+  // (sonst wird der sandboxed iframe weiß). Lightbox-onclick o.ä. bleibt.
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a&&!a.hasAttribute('data-demo-allow'))e.preventDefault()},true)
+  document.addEventListener('submit',function(e){e.preventDefault()},true)
   function report(){parent.postMessage({__stukDemo:true,h:Math.ceil(document.documentElement.getBoundingClientRect().height)},'*')}
   if(window.ResizeObserver){new ResizeObserver(report).observe(document.body)}
   window.addEventListener('load',report);report()

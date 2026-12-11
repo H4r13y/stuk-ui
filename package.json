@@ -38,6 +38,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "favicon:build": "node scripts/build-favicon.mjs",
     "designsync:build": "npm run build && node scripts/build-designsync.mjs",
     "docs:dev": "node scripts/sync-docs-assets.mjs && vitepress dev docs",
     "docs:build": "npm run build && node scripts/sync-docs-assets.mjs && vitepress build docs",
