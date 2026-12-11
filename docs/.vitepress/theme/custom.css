@@ -63,18 +63,40 @@
   font-size: 22px;
 }
 
-/* Sprach-Pills (Startseite) */
-.lang-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 18px 0 4px;
+/* Komponenten-Raster auf der Startseite (direkter Einstieg) */
+.comp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 18px 0 8px;
 }
-.lang-pills span {
-  padding: 4px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  border-radius: 999px;
+.comp-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 18px;
   border: 1px solid var(--vp-c-divider);
+  border-radius: 14px;
   background: var(--vp-c-bg-soft);
+  text-decoration: none;
+  color: var(--vp-c-text-1);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.comp-card:hover {
+  border-color: #bc2b25;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+}
+.comp-card .comp-emoji {
+  font-size: 22px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.comp-card strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+.comp-card small {
+  color: var(--vp-c-text-2);
+  font-size: 12.5px;
 }

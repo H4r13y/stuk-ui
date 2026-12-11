@@ -12,21 +12,20 @@ hero:
     - theme: alt
       text: Theming & Tokens
       link: /guide/theming
-
-features:
-  - icon: 🎨
-    title: Eine Quelle, ein Look
-    details: Farben, Flächen, Typografie, Radien, Schatten – alles in einer einzigen Token-Datei. Ändere eine Variable, und alle Projekte ziehen mit.
-  - icon: 🧩
-    title: Framework-unabhängig
-    details: Keine Abhängigkeit zu Vue, React oder Blazor. Nur Klassen auf dein HTML. Läuft überall, wo es HTML & CSS gibt.
-  - icon: 🌗
-    title: Dark & Light
-    details: Standardmäßig dunkel (die Marke ist dunkel), mit vollem Light-Modus. Folgt dem System oder per data-theme umschaltbar.
-  - icon: ⚙️
-    title: Über Tokens anpassbar
-    details: Jedes Projekt kann einzelne Tokens überschreiben (z. B. Hintergrundbild oder Breite), ohne die Bibliothek zu verändern.
 ---
+
+## Komponenten
+
+<div class="comp-grid">
+  <a class="comp-card" href="/components/buttons"><span class="comp-emoji">🔘</span><strong>Buttons</strong><small>Verlauf · Ghost · Primary · klein</small></a>
+  <a class="comp-card" href="/components/chips"><span class="comp-emoji">🏷️</span><strong>Chips</strong><small>Filter & Tags, aktiver Zustand</small></a>
+  <a class="comp-card" href="/components/panel"><span class="comp-emoji">🪟</span><strong>Panel</strong><small>Glasfläche mit Blur</small></a>
+  <a class="comp-card" href="/components/cards"><span class="comp-emoji">🗂️</span><strong>Cards</strong><small>Karten mit Verlaufs-Varianten</small></a>
+  <a class="comp-card" href="/components/badges"><span class="comp-emoji">🔖</span><strong>Badges</strong><small>Status-Pille & Date-Badge</small></a>
+  <a class="comp-card" href="/components/forms"><span class="comp-emoji">📝</span><strong>Formulare</strong><small>Grid, Felder, Textarea</small></a>
+  <a class="comp-card" href="/components/gallery"><span class="comp-emoji">🖼️</span><strong>Galerie & Lightbox</strong><small>Bild-Grid + Dialog</small></a>
+  <a class="comp-card" href="/components/layout"><span class="comp-emoji">🧱</span><strong>Layout & Navigation</strong><small>Container, Header, Footer</small></a>
+</div>
 
 ## In 30 Sekunden
 
@@ -40,4 +39,4 @@ features:
 <span class="chip" data-active="true">Aktiv</span>
 ```
 
-Diese Doku ist selbst mit StuK UI gestaltet – schalte oben rechts zwischen **Hell** und **Dunkel** um, dann wechseln auch alle Live-Vorschauen mit. Stöber durch die [Komponenten](/components/buttons) oder sieh dir die [Tokens](/guide/theming) an.
+Diese Doku ist selbst mit StuK UI gestaltet – schalte oben rechts zwischen **Hell** und **Dunkel** um, dann wechseln auch alle Live-Vorschauen mit. Alles Weitere unter [Theming & Tokens](/guide/theming).
