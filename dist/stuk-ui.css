@@ -10,31 +10,11 @@
       135deg,
       var(--brand-red),
       var(--brand-blue));
-  --bg: #0a0b0d;
-  --surface: #0f1114;
-  --surface-2: #0f1013;
-  --surface-3: #16181f;
-  --surface-4: #171a22;
-  --header-bg: rgba(11, 12, 14, 0.87);
-  --bg-image: url(/background.png);
-  --bg-blur: 4px;
-  --text: #eaecee;
-  --text-strong: #ffffff;
-  --text-muted: #a7abb2;
-  --muted: var(--text-muted);
-  --text-dim: #cfd3d9;
   --error: #e5484d;
-  --border: #262932;
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --border-soft: rgba(255, 255, 255, 0.10);
-  --border-strong: rgba(255, 255, 255, 0.13);
-  --border-input: rgba(255, 255, 255, 0.16);
   --radius: 16px;
   --radius-md: 12px;
   --radius-sm: 10px;
   --radius-pill: 999px;
-  --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
-  --shadow-btn: 0 8px 22px rgba(188, 43, 37, 0.35), 0 2px 6px rgba(36, 58, 92, 0.35);
   --font-sans:
     system-ui,
     -apple-system,
@@ -53,6 +33,112 @@
   --z-sticky: 1200;
   --z-modal: 9999;
   --transition: 0.2s ease;
+  --bg-image: url(/background.png);
+  --bg-blur: 4px;
+  --bg: #0a0b0d;
+  --surface: #0f1114;
+  --surface-2: #0f1013;
+  --surface-3: #16181f;
+  --surface-4: #171a22;
+  --header-bg: rgba(11, 12, 14, 0.87);
+  --text: #eaecee;
+  --text-strong: #ffffff;
+  --text-muted: #a7abb2;
+  --muted: var(--text-muted);
+  --text-dim: #cfd3d9;
+  --border: #262932;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-soft: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.13);
+  --border-input: rgba(255, 255, 255, 0.16);
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  --shadow-btn: 0 8px 22px rgba(188, 43, 37, 0.35), 0 2px 6px rgba(36, 58, 92, 0.35);
+  --panel-bg:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.09),
+      rgba(255, 255, 255, 0.06));
+  --badge-bg: #18202a;
+  --date-badge-bg: rgba(255, 255, 255, 0.08);
+  --bg-overlay:
+    linear-gradient(
+      180deg,
+      rgba(14, 16, 20, 0.85) 0%,
+      rgba(10, 11, 13, 0.90) 30%,
+      rgba(10, 11, 13, 0.90) 70%,
+      rgba(8, 9, 10, 0.95) 100%);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme=dark]) {
+    color-scheme: light;
+    --bg: #f3f4f6;
+    --surface: #ffffff;
+    --surface-2: #fafbfc;
+    --surface-3: #eef0f3;
+    --surface-4: #e6e9ee;
+    --header-bg: rgba(255, 255, 255, 0.85);
+    --text: #1d2024;
+    --text-strong: #0a0c0f;
+    --text-muted: #606673;
+    --muted: var(--text-muted);
+    --text-dim: #3c414a;
+    --border: #e3e5ea;
+    --border-hairline: rgba(12, 18, 32, 0.08);
+    --border-soft: rgba(12, 18, 32, 0.10);
+    --border-strong: rgba(12, 18, 32, 0.14);
+    --border-input: rgba(12, 18, 32, 0.20);
+    --shadow: 0 14px 40px rgba(20, 30, 55, 0.14);
+    --shadow-btn: 0 8px 22px rgba(188, 43, 37, 0.26), 0 2px 6px rgba(36, 58, 92, 0.22);
+    --panel-bg:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.90),
+        rgba(255, 255, 255, 0.72));
+    --badge-bg: #eef1f5;
+    --date-badge-bg: rgba(12, 18, 32, 0.05);
+    --bg-overlay:
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.82) 0%,
+        rgba(246, 247, 249, 0.90) 30%,
+        rgba(246, 247, 249, 0.90) 70%,
+        rgba(240, 242, 245, 0.95) 100%);
+  }
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --surface-2: #fafbfc;
+  --surface-3: #eef0f3;
+  --surface-4: #e6e9ee;
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --text: #1d2024;
+  --text-strong: #0a0c0f;
+  --text-muted: #606673;
+  --muted: var(--text-muted);
+  --text-dim: #3c414a;
+  --border: #e3e5ea;
+  --border-hairline: rgba(12, 18, 32, 0.08);
+  --border-soft: rgba(12, 18, 32, 0.10);
+  --border-strong: rgba(12, 18, 32, 0.14);
+  --border-input: rgba(12, 18, 32, 0.20);
+  --shadow: 0 14px 40px rgba(20, 30, 55, 0.14);
+  --shadow-btn: 0 8px 22px rgba(188, 43, 37, 0.26), 0 2px 6px rgba(36, 58, 92, 0.22);
+  --panel-bg:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.90),
+      rgba(255, 255, 255, 0.72));
+  --badge-bg: #eef1f5;
+  --date-badge-bg: rgba(12, 18, 32, 0.05);
+  --bg-overlay:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(246, 247, 249, 0.90) 30%,
+      rgba(246, 247, 249, 0.90) 70%,
+      rgba(240, 242, 245, 0.95) 100%);
 }
 
 /* src/base.css */
@@ -128,13 +214,7 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(14, 16, 20, 0.85) 0%,
-      rgba(10, 11, 13, 0.90) 30%,
-      rgba(10, 11, 13, 0.90) 70%,
-      rgba(8, 9, 10, 0.95) 100%);
+  background: var(--bg-overlay);
 }
 .confetti {
   display: none;
@@ -347,11 +427,7 @@ footer strong {
   border-color: rgba(255, 255, 255, 0.2);
 }
 .panel {
-  background:
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.09),
-      rgba(255, 255, 255, 0.06));
+  background: var(--panel-bg);
   backdrop-filter: blur(16px) saturate(1.2);
   -webkit-backdrop-filter: blur(16px) saturate(1.2);
   border: 1px solid var(--border-strong);
@@ -429,7 +505,7 @@ footer strong {
   gap: 0.5rem;
   padding: 0.4rem 0.7rem;
   border-radius: var(--radius-pill);
-  background: #18202a;
+  background: var(--badge-bg);
   border: 1px solid var(--border-soft);
 }
 .badge .dot {
@@ -543,7 +619,7 @@ dialog.lightbox::backdrop {
 .input textarea,
 .input select {
   background: var(--surface);
-  color: #e8eaed;
+  color: var(--text);
   border: 1px solid var(--border-input);
   border-radius: var(--radius-md);
   padding: 12px 14px;
@@ -558,8 +634,8 @@ textarea {
   align-items: flex-start;
   gap: 4px;
   padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--date-badge-bg);
+  border: 1px solid var(--border-soft);
   border-radius: var(--radius-sm);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -567,7 +643,7 @@ textarea {
 .date-badge b {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-strong);
   letter-spacing: 0.3px;
 }
 .date-badge small {

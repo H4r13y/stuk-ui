@@ -14,25 +14,15 @@ export default defineConfig({
   ],
 
   themeConfig: {
-    logo: undefined,
     siteTitle: 'StuK UI',
 
     nav: [
-      { text: 'Einführung', link: '/guide/getting-started' },
       { text: 'Komponenten', link: '/components/buttons' },
       { text: 'Theming', link: '/guide/theming' },
-      { text: 'v0.1.0', link: '/guide/getting-started' }
+      { text: 'v0.1.0', link: '/' }
     ],
 
     sidebar: [
-      {
-        text: 'Einführung',
-        items: [
-          { text: 'Was ist StuK UI?', link: '/' },
-          { text: 'Schnellstart', link: '/guide/getting-started' },
-          { text: 'Theming & Tokens', link: '/guide/theming' }
-        ]
-      },
       {
         text: 'Komponenten',
         items: [
@@ -45,13 +35,17 @@ export default defineConfig({
           { text: 'Galerie & Lightbox', link: '/components/gallery' },
           { text: 'Layout & Navigation', link: '/components/layout' }
         ]
+      },
+      {
+        text: 'Grundlagen',
+        items: [{ text: 'Theming & Tokens', link: '/guide/theming' }]
       }
     ],
 
     search: { provider: 'local' },
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/stuk-leipzig/stuk-ui' }
+      { icon: 'github', link: 'https://github.com/H4r13y/stuk-ui' }
     ],
 
     footer: {
@@ -62,6 +56,8 @@ export default defineConfig({
     outline: { label: 'Auf dieser Seite', level: [2, 3] },
     docFooter: { prev: 'Zurück', next: 'Weiter' },
     darkModeSwitchLabel: 'Darstellung',
+    lightModeSwitchTitle: 'Zu hell wechseln',
+    darkModeSwitchTitle: 'Zu dunkel wechseln',
     sidebarMenuLabel: 'Menü',
     returnToTopLabel: 'Nach oben'
   }

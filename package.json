@@ -5,10 +5,10 @@
   "license": "MIT",
   "author": "StuK Leipzig",
   "type": "module",
-  "homepage": "https://github.com/stuk-leipzig/stuk-ui#readme",
+  "homepage": "https://github.com/H4r13y/stuk-ui#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/stuk-leipzig/stuk-ui.git"
+    "url": "git+https://github.com/H4r13y/stuk-ui.git"
   },
   "keywords": [
     "stuk",

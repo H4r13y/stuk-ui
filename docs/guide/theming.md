@@ -14,7 +14,40 @@ Alle Tokens liegen in `tokens.css` und hängen am `:root`. Du überschreibst sie
 }
 ```
 
+## Hell & Dunkel
+
+StuK UI bringt zwei Themes mit. **Dunkel ist der Default** (die Marke ist dunkel). Der Light-Modus greift
+
+- **automatisch**, wenn das System auf hell steht (`prefers-color-scheme: light`) und nichts anderes erzwungen ist, oder
+- **explizit** über ein `data-theme`-Attribut am `<html>`:
+
+```html
+<html data-theme="light"> … </html>   <!-- erzwingt hell  -->
+<html data-theme="dark">  … </html>   <!-- erzwingt dunkel -->
+<html>                    … </html>   <!-- folgt dem System -->
+```
+
+Ein einfacher Umschalter, der die Wahl merkt:
+
+```js
+const root = document.documentElement
+const saved = localStorage.getItem('stuk-theme')
+if (saved) root.dataset.theme = saved
+
+function toggleTheme() {
+  const next = root.dataset.theme === 'light' ? 'dark' : 'light'
+  root.dataset.theme = next
+  localStorage.setItem('stuk-theme', next)
+}
+```
+
+::: tip
+Diese Doku-Seite nutzt genau diesen Mechanismus – schalte oben rechts zwischen Hell und Dunkel um, und **alle Live-Vorschauen** wechseln mit.
+:::
+
 ## Markenfarben
+
+Themenunabhängig – in Hell wie Dunkel identisch.
 
 <Demo layout="row" code='
 <span class="date-badge"><b>brand-red</b><small>#bc2b25</small></span>
@@ -33,45 +66,44 @@ Alle Tokens liegen in `tokens.css` und hängen am `:root`. Du überschreibst sie
 
 ## Flächen & Text
 
+Diese Tokens wechseln je Theme:
+
+| Token | Dark | Light |
+| --- | --- | --- |
+| `--bg` | `#0a0b0d` | `#f3f4f6` |
+| `--surface` | `#0f1114` | `#ffffff` |
+| `--surface-2` | `#0f1013` | `#fafbfc` |
+| `--surface-3` | `#16181f` | `#eef0f3` |
+| `--surface-4` | `#171a22` | `#e6e9ee` |
+| `--text` | `#eaecee` | `#1d2024` |
+| `--text-strong` | `#ffffff` | `#0a0c0f` |
+| `--text-muted` | `#a7abb2` | `#606673` |
+| `--text-dim` | `#cfd3d9` | `#3c414a` |
+
+## Rahmen & Schatten (je Theme)
+
+| Token | Dark | Light |
+| --- | --- | --- |
+| `--border` | `#262932` | `#e3e5ea` |
+| `--border-hairline` | `rgba(255,255,255,.08)` | `rgba(12,18,32,.08)` |
+| `--border-soft` | `rgba(255,255,255,.10)` | `rgba(12,18,32,.10)` |
+| `--border-strong` | `rgba(255,255,255,.13)` | `rgba(12,18,32,.14)` |
+| `--border-input` | `rgba(255,255,255,.16)` | `rgba(12,18,32,.20)` |
+| `--shadow` | tiefer dunkler Schatten | weicher heller Schatten |
+
+Zusätzlich themenabhängig: `--panel-bg`, `--badge-bg`, `--date-badge-bg`, `--bg-overlay`, `--header-bg`, `--shadow-btn`.
+
+## Radien, Typografie, Layout (themenunabhängig)
+
 | Token | Wert | | Token | Wert |
 | --- | --- |-| --- | --- |
-| `--bg` | `#0a0b0d` | | `--text` | `#eaecee` |
-| `--surface` | `#0f1114` | | `--text-strong` | `#ffffff` |
-| `--surface-2` | `#0f1013` | | `--text-muted` | `#a7abb2` |
-| `--surface-3` | `#16181f` | | `--text-dim` | `#cfd3d9` |
-| `--surface-4` | `#171a22` | | `--error` | `#e5484d` |
-| `--header-bg` | `rgba(11,12,14,.87)` | | | |
+| `--radius` | `16px` | | `--font-size` | `16px` |
+| `--radius-md` | `12px` | | `--line-height` | `1.6` |
+| `--radius-sm` | `10px` | | `--container` | `1220px` |
+| `--radius-pill` | `999px` | | `--container-pad` | `24px` |
+| `--font-sans` | `system-ui, …` | | `--header-h` | `72px` |
 
-## Rahmen, Radien, Schatten
-
-| Token | Wert | | Token | Wert |
-| --- | --- |-| --- | --- |
-| `--border` | `#262932` | | `--radius` | `16px` |
-| `--border-hairline` | `rgba(255,255,255,.08)` | | `--radius-md` | `12px` |
-| `--border-soft` | `rgba(255,255,255,.10)` | | `--radius-sm` | `10px` |
-| `--border-strong` | `rgba(255,255,255,.13)` | | `--radius-pill` | `999px` |
-| `--border-input` | `rgba(255,255,255,.16)` | | `--shadow` | tiefer Schatten |
-
-## Typografie & Layout
-
-| Token | Wert |
-| --- | --- |
-| `--font-sans` | `system-ui, …` |
-| `--font-size` | `16px` |
-| `--line-height` | `1.6` |
-| `--letter-spacing` | `0.2px` |
-| `--container` | `1220px` |
-| `--container-pad` | `24px` |
-| `--header-h` | `72px` |
-
-## Weitere Tokens
-
-| Gruppe | Tokens |
-| --- | --- |
-| Hintergrundbild | `--bg-image`, `--bg-blur` |
-| Z-Index | `--z-header` (1000), `--z-sticky` (1200), `--z-modal` (9999) |
-| Motion | `--transition` (`0.2s ease`) |
-| Button-Schatten | `--shadow-btn` |
+Weiter: Z-Index (`--z-header` 1000, `--z-sticky` 1200, `--z-modal` 9999), Motion (`--transition` `0.2s ease`), Status (`--error` `#e5484d`).
 
 ## Nur die Tokens nutzen
 
@@ -88,7 +120,4 @@ Wenn du nur die Design-Sprache willst (eigene Komponenten darauf bauen):
 }
 ```
 
-## Hinweise
-
-- **Dark by default:** Das System setzt `color-scheme: dark`. Setze zusätzlich das Meta-Tag `<meta name="color-scheme" content="dark">`.
-- **Header-Offset:** `layout.css` setzt `body { padding-top: var(--header-h) }` für den fixierten Header. Projekte ohne Header überschreiben das gefahrlos mit `body { padding-top: 0 }`.
+Weil deine Komponenten dieselben Tokens nutzen, machen sie Hell/Dunkel **automatisch** mit.

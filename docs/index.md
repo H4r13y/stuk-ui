@@ -7,11 +7,11 @@ hero:
   tagline: Reines CSS + Design-Tokens. Einmal einbinden – in Nuxt, Blazor/.NET, WordPress oder plain HTML. Denn am Ende ist alles HTML & CSS.
   actions:
     - theme: brand
-      text: Schnellstart
-      link: /guide/getting-started
-    - theme: alt
       text: Komponenten ansehen
       link: /components/buttons
+    - theme: alt
+      text: Theming & Tokens
+      link: /guide/theming
 
 features:
   - icon: 🎨
@@ -21,23 +21,12 @@ features:
     title: Framework-unabhängig
     details: Keine Abhängigkeit zu Vue, React oder Blazor. Nur Klassen auf dein HTML. Läuft überall, wo es HTML & CSS gibt.
   - icon: 🌗
-    title: Dark by default
-    details: Das Design ist dunkel gestaltet (color-scheme dark) – passend zur StuK-Marke, mit abgestimmten Kontrasten.
+    title: Dark & Light
+    details: Standardmäßig dunkel (die Marke ist dunkel), mit vollem Light-Modus. Folgt dem System oder per data-theme umschaltbar.
   - icon: ⚙️
     title: Über Tokens anpassbar
     details: Jedes Projekt kann einzelne Tokens überschreiben (z. B. Hintergrundbild oder Breite), ohne die Bibliothek zu verändern.
 ---
-
-## Warum das Ganze?
-
-Dieselbe Design-Sprache lag bisher **als Kopie in jedem Projekt** – fünfmal derselbe `stuk-design`-Ordner. Ändert man etwas, muss man es überall nachziehen. StuK UI dreht das um: die CSS lebt an **einer** Stelle, versioniert und dokumentiert. Jedes Projekt bindet sie ein statt sie zu kopieren.
-
-<div class="lang-pills">
-  <span>Nuxt / Vue</span>
-  <span>Blazor / .NET</span>
-  <span>WordPress / PHP</span>
-  <span>plain HTML</span>
-</div>
 
 ## In 30 Sekunden
 
@@ -51,4 +40,4 @@ Dieselbe Design-Sprache lag bisher **als Kopie in jedem Projekt** – fünfmal d
 <span class="chip" data-active="true">Aktiv</span>
 ```
 
-Für JS-Projekte geht es per npm – Details im [Schnellstart](/guide/getting-started).
+Diese Doku ist selbst mit StuK UI gestaltet – schalte oben rechts zwischen **Hell** und **Dunkel** um, dann wechseln auch alle Live-Vorschauen mit. Stöber durch die [Komponenten](/components/buttons) oder sieh dir die [Tokens](/guide/theming) an.

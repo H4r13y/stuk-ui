@@ -20,6 +20,7 @@
 
 <script setup>
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { useData } from 'vitepress'
 
 const props = defineProps({
   // Das HTML-Snippet – single source of truth für Vorschau UND Code-Block.
@@ -27,10 +28,11 @@ const props = defineProps({
   // 'row' = Elemente nebeneinander (Buttons, Chips …); 'block' = eigenes Layout.
   layout: { type: String, default: 'row' },
   // Innenabstand der Vorschau
-  padded: { type: Boolean, default: true },
-  // Flächen-Token für den Vorschau-Hintergrund
-  bg: { type: String, default: 'surface-2' }
+  padded: { type: Boolean, default: true }
 })
+
+// Die Vorschau folgt dem Hell/Dunkel-Schalter der Doku.
+const { isDark } = useData()
 
 const frame = ref(null)
 const height = ref(140)
@@ -44,14 +46,15 @@ const rootCss =
 // base-aware: funktioniert auch, wenn die Doku unter z.B. /stuk-ui/ liegt
 const cssHref = (import.meta.env.BASE_URL || '/') + 'stuk-ui.css'
 
-const srcdoc = computed(
-  () => `<!doctype html><html lang="de"><head><meta charset="utf-8">
+const srcdoc = computed(() => {
+  const theme = isDark.value ? 'dark' : 'light'
+  return `<!doctype html><html lang="de" data-theme="${theme}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="${cssHref}">
 <style>
   :root{--bg-image:none}
   html,body{height:auto;margin:0}
-  body{padding:${props.padded ? '28px' : '0'};background:var(--${props.bg});color:var(--text)}
+  body{padding:${props.padded ? '28px' : '0'};background:var(--bg);color:var(--text)}
   ${rootCss}
 </style></head>
 <body><div class="demo-root">${props.code}</div>
@@ -60,7 +63,7 @@ const srcdoc = computed(
   if(window.ResizeObserver){new ResizeObserver(report).observe(document.body)}
   window.addEventListener('load',report);report()
 <\/script></body></html>`
-)
+})
 
 function onMsg(e) {
   if (e && e.data && e.data.__stukDemo) height.value = Math.max(72, e.data.h)
