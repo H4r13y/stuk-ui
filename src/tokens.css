@@ -64,6 +64,9 @@
   /* --- Fokus-Ring (Tastaturbedienung) ----------------------- */
   --ring: 0 0 0 3px color-mix(in srgb, var(--brand-red) 45%, transparent);
 
+  /* --- Overlay (Modal-/Lightbox-Backdrop) ------------------- */
+  --overlay: rgba(0, 0, 0, 0.55);
+
   /* --- Tabellen-Flächen ------------------------------------- */
   /* Leiten sich aus --text ab und passen sich so automatisch an
      Hell/Dunkel an (helle Überlagerung auf Dunkel, dunkle auf Hell). */

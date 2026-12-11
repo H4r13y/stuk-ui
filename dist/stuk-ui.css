@@ -37,6 +37,7 @@
   --warning: #d6a019;
   --info: #3b82f6;
   --ring: 0 0 0 3px color-mix(in srgb, var(--brand-red) 45%, transparent);
+  --overlay: rgba(0, 0, 0, 0.55);
   --table-head-bg: color-mix(in srgb, var(--text) 6%, transparent);
   --table-row-hover: color-mix(in srgb, var(--text) 7%, transparent);
   --table-zebra: color-mix(in srgb, var(--text) 3.5%, transparent);
@@ -190,6 +191,16 @@ h3 {
   color: var(--text-muted);
   font-size: 0.9rem;
   line-height: 1.4;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* src/layout.css */
@@ -581,7 +592,10 @@ footer strong {
   }
 }
 .ph {
+  display: block;
+  width: 100%;
   aspect-ratio: 4 / 3;
+  object-fit: cover;
   border-radius: var(--radius-md);
   background:
     radial-gradient(
@@ -597,6 +611,11 @@ footer strong {
   position: relative;
   overflow: hidden;
   cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.ph:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
 }
 .ph::after {
   content: "";
@@ -614,16 +633,28 @@ dialog.lightbox {
   background: transparent;
 }
 dialog.lightbox::backdrop {
-  background: rgba(0, 0, 0, 0.53);
-  backdrop-filter: blur(2px);
+  background: var(--overlay);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
 }
 .lightbox .frame {
-  max-width: min(1000px, 92vw);
-  margin: 6vh auto;
+  width: auto;
+  max-width: min(1100px, 94vw);
+  margin: 4vh auto;
   border-radius: var(--radius);
   overflow: hidden;
   background: #0e1014;
   border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow);
+}
+.lightbox img,
+.lightbox .frame > img {
+  display: block;
+  width: auto;
+  max-width: min(1100px, 94vw);
+  max-height: 84vh;
+  object-fit: contain;
+  background: #0e1014;
 }
 .lightbox .imgph {
   width: min(1000px, 92vw);
@@ -645,6 +676,7 @@ dialog.lightbox::backdrop {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
 }
 .form {
   display: grid;
@@ -816,6 +848,186 @@ textarea {
 .alert.danger {
   border-color: color-mix(in srgb, var(--error) 45%, var(--border));
   background: color-mix(in srgb, var(--error) 12%, var(--surface));
+}
+dialog.modal {
+  width: 100%;
+  max-width: min(520px, 92vw);
+  border: 0;
+  padding: 0;
+  color: var(--text);
+  background: transparent;
+}
+dialog.modal::backdrop {
+  background: var(--overlay);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+dialog.modal[open] {
+  animation: stuk-modal-in 0.18s ease;
+}
+@keyframes stuk-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.modal-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+.modal-head {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.modal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--badge-bg);
+  font-size: 18px;
+}
+.modal-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-strong);
+}
+.modal-body {
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+.modal.info .modal-icon {
+  background: color-mix(in srgb, var(--info) 22%, var(--surface));
+}
+.modal.success .modal-icon {
+  background: color-mix(in srgb, var(--success) 22%, var(--surface));
+}
+.modal.warning .modal-icon {
+  background: color-mix(in srgb, var(--warning) 26%, var(--surface));
+}
+.modal.danger .modal-icon {
+  background: color-mix(in srgb, var(--error) 22%, var(--surface));
+}
+dialog.modal.full {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  max-height: 100vh;
+  margin: 0;
+}
+dialog.modal.full .modal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  border: 0;
+  border-radius: 0;
+  text-align: center;
+}
+dialog.modal.full .modal-actions {
+  justify-content: center;
+}
+.carousel {
+  position: relative;
+}
+.carousel-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border-radius: var(--radius);
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.carousel-item {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: center;
+}
+.carousel.peek .carousel-item {
+  flex-basis: min(360px, 82%);
+}
+.carousel-item > img,
+.carousel-item > .ph {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: background var(--transition);
+}
+.carousel-btn:hover {
+  background: var(--surface-3);
+}
+.carousel-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--ring), var(--shadow);
+}
+.carousel-btn.prev {
+  left: 10px;
+}
+.carousel-btn.next {
+  right: 10px;
+}
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.carousel-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--border-strong);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+.carousel-dots button[aria-current=true] {
+  background: var(--brand-red);
 }
 
 /* src/index.css */

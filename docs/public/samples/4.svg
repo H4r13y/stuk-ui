@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" role="img" aria-label="Konzert">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1a1030"/><stop offset="1" stop-color="#6b3fb0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="340" cy="120" r="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e8d9ff" stop-opacity="0.9"/><stop offset="1" stop-color="#e8d9ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vig" x1="0" y1="0" x2="0" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#000" stop-opacity="0.18"/><stop offset="0.5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.28"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="360" fill="url(#sky)"/>
+  <rect width="480" height="360" fill="url(#glow)"/>
+  <circle cx="340" cy="122" r="46" fill="#e8d9ff" opacity="0.95"/>
+  <path d="M0 250 C 120 200 200 240 300 220 C 380 205 440 230 480 215 L480 360 L0 360 Z" fill="#271545" opacity="0.9"/>
+  <path d="M0 300 C 110 262 190 300 280 286 C 370 272 430 300 480 288 L480 360 L0 360 Z" fill="#0e0820"/>
+  <rect width="480" height="360" fill="url(#vig)"/>
+  <g>
+    <rect x="18" y="312" width="114" height="30" rx="15" fill="#000" opacity="0.4"/>
+    <text x="34" y="332" font-family="system-ui, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#fff">Konzert</text>
+  </g>
+  <text x="462" y="30" text-anchor="end" font-family="system-ui, Arial, sans-serif" font-size="12" fill="#fff" opacity="0.5">Beispiel 4</text>
+</svg>

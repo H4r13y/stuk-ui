@@ -37,7 +37,9 @@ export default defineConfig({
           { text: 'Formulare', link: '/components/forms' },
           { text: 'Tabellen', link: '/components/tables' },
           { text: 'Alerts', link: '/components/alerts' },
+          { text: 'Modal & Dialog', link: '/components/modal' },
           { text: 'Galerie & Lightbox', link: '/components/gallery' },
+          { text: 'Carousel', link: '/components/carousel' },
           { text: 'Layout & Navigation', link: '/components/layout' }
         ]
       },

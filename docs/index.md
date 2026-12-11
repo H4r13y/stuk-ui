@@ -25,7 +25,9 @@ hero:
   <a class="comp-card" href="/components/forms"><span class="comp-ico">📝</span><strong>Formulare</strong><small>Grid, Felder, Textarea</small></a>
   <a class="comp-card" href="/components/tables"><span class="comp-ico">📊</span><strong>Tabellen</strong><small>Kopf, Zebra, kompakt, responsiv</small></a>
   <a class="comp-card" href="/components/alerts"><span class="comp-ico">💬</span><strong>Alerts</strong><small>Info · Success · Warning · Danger</small></a>
-  <a class="comp-card" href="/components/gallery"><span class="comp-ico">🖼️</span><strong>Galerie & Lightbox</strong><small>Bild-Grid + Dialog</small></a>
+  <a class="comp-card" href="/components/modal"><span class="comp-ico">🪟</span><strong>Modal & Dialog</strong><small>Bestätigung · Vollbild-Alert</small></a>
+  <a class="comp-card" href="/components/gallery"><span class="comp-ico">🖼️</span><strong>Galerie & Lightbox</strong><small>Fotos + Vollbild</small></a>
+  <a class="comp-card" href="/components/carousel"><span class="comp-ico">🎠</span><strong>Carousel</strong><small>Scroll-Snap, Pfeile, Swipe</small></a>
   <a class="comp-card" href="/components/layout"><span class="comp-ico">🧱</span><strong>Layout & Navigation</strong><small>Container, Header, Footer</small></a>
 </div>
 
