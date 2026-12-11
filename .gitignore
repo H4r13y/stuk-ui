@@ -3,5 +3,6 @@ docs/.vitepress/cache/
 docs/.vitepress/dist/
 docs/public/stuk-ui.css
 docs/public/stuk-ui-corporate.css
+designsync/
 *.log
 .DS_Store
